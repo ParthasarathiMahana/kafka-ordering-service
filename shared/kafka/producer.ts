@@ -1,6 +1,6 @@
-import { kafka } from "./client";
+import { kafka } from "./client.js";
 
-export const producer = kafka.producer({
+const producer = kafka.producer({
   allowAutoTopicCreation: false,
 
   // VERY IMPORTANT
@@ -10,3 +10,5 @@ export const producer = kafka.producer({
     retries: 5,
   },
 });
+
+export default producer;

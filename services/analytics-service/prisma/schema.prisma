@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../prismaClient"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model OrderAnalytics {
+  orderId       String   @id
+
+  product       String
+  amount        Int
+  currency      String
+
+  orderStatus   OrderStatus
+  paymentStatus PaymentStatus?
+
+  createdAt     DateTime
+  updatedAt     DateTime @updatedAt
+
+  lastEventAt   DateTime
+}
+
+model DailyRevenue {
+  date          DateTime @id
+  totalOrders   Int
+  totalRevenue  Int
+  currency      String
+}
+
+enum OrderStatus {
+  CREATED
+  VALIDATED
+  FAILED
+  PAID
+}
+
+enum PaymentStatus {
+  INITIATED
+  SUCCESS
+  FAILED
+}

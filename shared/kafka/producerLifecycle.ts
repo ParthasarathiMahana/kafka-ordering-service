@@ -1,4 +1,4 @@
-import { producer } from "./producer";
+import producer from "./producer.js";
 
 export const connectProducer = async () => {
   await producer.connect();

@@ -1,4 +1,4 @@
-import { producer } from "./producer";
+import producer from "./producer.js";
 
 export const runInTransaction = async (
   fn: (transaction: any) => Promise<void>
